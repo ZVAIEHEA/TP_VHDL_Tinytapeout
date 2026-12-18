@@ -1,11 +1,11 @@
 # Tiny Tapeout project information
 project:
-  title:        "RISC TP INSA en verilog pour fichier gds"      # Project title
-  author:       "Matteo Paoli/ Arsene dupré/ Paul Rouvière"      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "RISC 8 bits TP INSA"
+  author:       "Matteo Paoli, Arsene Dupré, Paul Rouvière"
+  discord:      ""      # Optionnel : ton pseudo Discord
+  description:  "Processeur RISC 8 bits pipeline 5 etages (11 instructions, gestion des aleas) avec ROM de test integree."
+  language:     "Verilog"
+  clock_hz:     0       # 0 = pas de fréquence imposée (géré par CLOCK_PERIOD dans src/config.json)
 
   # How many tiles your design occupies? A single tile is about 167x108 uM.
   tiles: "2x2"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
@@ -23,8 +23,8 @@ project:
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
-  ui[0]: ""
-  ui[1]: ""
+  ui[0]: "DBG_SEL0"
+  ui[1]: "DBG_SEL1"
   ui[2]: ""
   ui[3]: ""
   ui[4]: ""
@@ -33,14 +33,14 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "DBG_OUT0 (Rd0)"
+  uo[1]: "DBG_OUT1 (Rd1)"
+  uo[2]: "DBG_OUT2 (Rd2)"
+  uo[3]: "DBG_OUT3 (Rd3)"
+  uo[4]: "DBG_OUT4 (W)"
+  uo[5]: "DBG_OUT5 (stall)"
+  uo[6]: "DBG_OUT6"
+  uo[7]: "DBG_OUT7"
 
   # Bidirectional pins
   uio[0]: ""
